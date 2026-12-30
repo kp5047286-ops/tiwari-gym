@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiwari Gym | Build Your Strength</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CHANGE COLORS HERE ===== */
+:root{--red:#e10613;--black:#000;--panel:#141414;--white:#fff;--grey:#bbb}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Barlow,Arial,sans-serif;background:var(--black);color:var(--white);line-height:1.6}
+h1,h2,h3,.logo,.price{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.15}
+h2{font-size:clamp(2.2rem,5vw,3.5rem);margin-bottom:12px}
+h3{font-size:1.5rem}
+img{display:block;width:100%;object-fit:cover;background:#222}
+a{color:inherit;text-decoration:none}
+p{color:var(--grey)}
+section{padding:90px max(6%,calc((100% - 1150px)/2))}
+.alt{background:var(--panel)}
+.intro{max-width:560px;margin-bottom:40px}
+.btn{display:inline-block;background:var(--red);color:var(--white);border:2px solid var(--red);padding:12px 28px;font:700 1rem Barlow,Arial,sans-serif;cursor:pointer;transition:.25s}
+.btn:hover{background:var(--white);border-color:var(--white);color:var(--black);transform:translateY(-3px)}
+.btn.outline{background:transparent;border-color:var(--white)}
+.btn.outline:hover{background:var(--white)}
+:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+header{position:fixed;top:0;width:100%;height:70px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:rgba(0,0,0,.92);border-bottom:2px solid var(--red)}
+.logo{font-size:1.8rem}
+.logo span{color:var(--red)}
+nav{display:flex;gap:24px;align-items:center;font-weight:500}
+nav a:not(.btn):hover{color:var(--red)}
+nav .btn{padding:7px 18px}
+#menu{display:none;background:none;border:0;color:var(--white);font-size:2rem;cursor:pointer}
+
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(0,0,0,.92) 30%,rgba(0,0,0,.35)),url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=75") center/cover #111}
+#home h1{font-size:clamp(3.5rem,11vw,8.5rem);border-left:12px solid var(--red);padding-left:24px;animation:rise .9s both}
+#home p{font-size:1.25rem;max-width:520px;margin:24px 0;color:var(--white);animation:rise .9s .2s both}
+.actions{display:flex;gap:14px;flex-wrap:wrap;animation:rise .9s .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.split{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:center}
+.split img{height:420px}
+.stats{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font:2.8rem Anton,Impact,sans-serif;color:var(--red)}
+.card{background:var(--black);border:1px solid #333;padding:28px;transition:.3s}
+.card:hover{border-color:var(--red);transform:translateY(-8px)}
+.icon{font-size:2.4rem}
+.trainer{padding:0;overflow:hidden}
+.trainer img{height:340px;filter:grayscale(1);transition:.4s}
+.trainer:hover img{filter:none}
+.trainer div{padding:22px}
+.trainer .btn{margin-top:14px}
+.plan{background:var(--panel);display:flex;flex-direction:column}
+.plan.best{background:var(--red);border-color:var(--red)}
+.plan.best p,.plan.best li{color:var(--white)}
+.plan.best .btn{background:var(--black);border-color:var(--black)}
+.plan.best .btn:hover{background:var(--white);border-color:var(--white)}
+.price{font-size:3rem;margin:8px 0}
+.plan ul{list-style:none;margin:10px 0 24px;flex:1}
+.plan li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+
+.gallery{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.gallery button{border:0;background:none;cursor:zoom-in;overflow:hidden}
+.gallery img{height:250px;transition:.4s}
+.gallery button:hover img{transform:scale(1.1)}
+dialog{margin:auto;border:0;background:var(--black);padding:10px;max-width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{max-height:80vh;object-fit:contain;margin-bottom:10px}
+
+.info p{margin-bottom:14px;font-size:1.1rem}
+.info b{color:var(--white)}
+form{display:grid;gap:14px;background:var(--black);padding:28px;border-top:5px solid var(--red)}
+label{font-weight:500}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;background:#1d1d1d;border:1px solid #444;color:var(--white);font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+footer{text-align:center;padding:36px 6%;border-top:2px solid var(--red)}
+footer a{margin:0 10px}
+.float{position:fixed;right:18px;bottom:18px;z-index:9;background:#168c46;padding:12px 20px;border-radius:40px;font-weight:700}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.js .reveal.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:70px;left:0;width:100%;flex-direction:column;padding:24px;background:var(--black);border-bottom:2px solid var(--red);max-height:calc(100vh - 70px);overflow:auto}
+ nav.open{display:flex}
+ section{padding-top:70px;padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#home" class="logo">TIWARI <span>GYM</span></a>
+  <button id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#about">About Us</a><a href="#facilities">Facilities</a><a href="#trainers">Trainers</a>
+    <a href="#plans">Plans</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    <a href="#join" class="btn">Join Now</a>
+  </nav>
+</header>
+
+<main>
+<section id="home">
+  <h1>EARN YOUR<br>STRENGTH</h1>
+  <p>Tiwari Gym gives you the iron, the coaching and the push to get stronger, whether it's your first day or your tenth year.</p>
+  <div class="actions">
+    <a href="#join" class="btn">Join Now</a>
+    <a href="#plans" class="btn outline">View Plans</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="split reveal">
+    <div>
+      <h2>About Us</h2>
+      <p>We are a neighbourhood gym built on discipline and respect. Our coaches teach correct form first, then help you add weight safely and steadily.</p>
+      <div class="stats">
+        <div><b data-count="40">40</b>Machines</div>
+        <div><b data-count="3">3</b>Coaches</div>
+        <div><b data-count="6">6</b>Days a week</div>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="Athlete lifting a barbell" loading="lazy">
+  </div>
+</section>
+
+<section id="facilities" class="alt">
+  <h2>Facilities</h2>
+  <p class="intro">Everything you need for a complete workout.</p>
+  <div class="grid reveal">
+    <div class="card"><div class="icon">🏋️</div><h3>Strength Zone</h3><p>Racks, benches, barbells and dumbbells.</p></div>
+    <div class="card"><div class="icon">🏃</div><h3>Cardio Area</h3><p>Treadmills, cycles and cross trainers.</p></div>
+    <div class="card"><div class="icon">🥊</div><h3>Functional Training</h3><p>Boxing bags, ropes and kettlebells.</p></div>
+    <div class="card"><div class="icon">🧘</div><h3>Yoga and Stretching</h3><p>Open floor space for mobility and recovery.</p></div>
+    <div class="card"><div class="icon">🥗</div><h3>Diet Guidance</h3><p>Simple food plans that match your goal.</p></div>
+    <div class="card"><div class="icon">🔐</div><h3>Lockers and Changing</h3><p>Keep your things safe while you train.</p></div>
+  </div>
+</section>
+
+<section id="trainers">
+  <h2>Trainers</h2>
+  <p class="intro">Coaches who watch your form and track your progress.</p>
+  <div class="grid reveal">
+    <article class="card trainer">
+      <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=600&q=70" alt="Strength coach" loading="lazy">
+      <div><h3>Rahul Tiwari</h3><p>Head coach, strength training</p><button class="btn" data-msg="I want a session with Rahul Tiwari.">Book Session</button></div>
+    </article>
+    <article class="card trainer">
+      <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=70" alt="Fitness coach" loading="lazy">
+      <div><h3>Priya Sharma</h3><p>Fat loss and yoga</p><button class="btn" data-msg="I want a session with Priya Sharma.">Book Session</button></div>
+    </article>
+    <article class="card trainer">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=70" alt="Bodybuilding coach" loading="lazy">
+      <div><h3>Aman Verma</h3><p>Bodybuilding</p><button class="btn" data-msg="I want a session with Aman Verma.">Book Session</button></div>
+    </article>
+  </div>
+</section>
+
+<section id="plans" class="alt">
+  <h2>Membership Plans</h2>
+  <p class="intro">Pick a plan and we'll fill it into the joining form for you.</p>
+  <div class="grid reveal">
+    <div class="card plan"><h3>Monthly</h3><div class="price">₹1,000</div><p>per month</p>
+      <ul><li>Full gym access</li><li>Cardio and weights</li><li>Basic guidance</li></ul>
+      <button class="btn" data-plan="Monthly">Choose Monthly</button></div>
+    <div class="card plan best"><h3>Quarterly (Popular)</h3><div class="price">₹2,700</div><p>for 3 months</p>
+      <ul><li>Everything in Monthly</li><li>Diet guidance</li><li>Progress check every month</li></ul>
+      <button class="btn" data-plan="Quarterly">Choose Quarterly</button></div>
+    <div class="card plan"><h3>Yearly</h3><div class="price">₹9,000</div><p>for 12 months</p>
+      <ul><li>Everything in Quarterly</li><li>Personal training sessions</li><li>Locker included</li></ul>
+      <button class="btn" data-plan="Yearly">Choose Yearly</button></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <p class="intro">Tap any photo to see it larger.</p>
+  <div class="gallery reveal">
+    <button><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=700&q=70" alt="Gym floor" loading="lazy"></button>
+    <button><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=700&q=70" alt="Personal training" loading="lazy"></button>
+    <button><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=70" alt="Weight training" loading="lazy"></button>
+    <button><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=700&q=70" alt="Group class" loading="lazy"></button>
+    <button><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=70" alt="Gym equipment" loading="lazy"></button>
+    <button><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=700&q=70" alt="Workout session" loading="lazy"></button>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <h2>Contact</h2>
+  <p class="intro">Visit us, call or send a message.</p>
+  <div class="info">
+    <p><b>📍 Address:</b> <span id="address"></span></p>
+    <p><b>📞 Phone:</b> <span id="phone"></span></p>
+    <p><b>✉️ Email:</b> <span id="email"></span></p>
+    <p><b>🕒 Hours:</b> <span id="hours"></span></p>
+  </div>
+  <div class="actions">
+    <a class="btn" id="call">Call Us</a>
+    <a class="btn outline" id="mail">Send Email</a>
+    <a class="btn outline" id="map" target="_blank" rel="noopener">Get Directions</a>
+  </div>
+</section>
+
+<section id="join">
+  <div class="split">
+    <div>
+      <h2>Join Now</h2>
+      <p>Fill in the form. WhatsApp will open with your details ready, and you just press send.</p>
+    </div>
+    <form id="form">
+      <label>Name<input name="name" required></label>
+      <label>Phone number<input name="mobile" type="tel" required pattern="[0-9+ ]{10,15}" title="Enter 10 to 15 digits"></label>
+      <label>Membership plan<select name="plan" id="plan"><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select></label>
+      <label>Fitness goal<select name="goal"><option>Build muscle</option><option>Lose fat</option><option>General fitness</option></select></label>
+      <label>Message (optional)<textarea name="message" id="message" rows="3"></textarea></label>
+      <button class="btn">Send on WhatsApp</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">TIWARI <span>GYM</span></div>
+  <p><a id="instagram" target="_blank" rel="noopener">Instagram</a><a id="facebook" target="_blank" rel="noopener">Facebook</a><a href="#home">Back to top</a></p>
+  <p>© <span id="year"></span> Tiwari Gym</p>
+</footer>
+<a class="float" id="wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+<dialog id="box"><img id="big" alt=""><button class="btn" id="close">Close</button></dialog>
+
+<script>
+/* ===== CHANGE YOUR DETAILS HERE ===== */
+const GYM = {
+  whatsapp: "910000000000",          // country code + number, digits only
+  phone: "+91 00000 00000",
+  email: "info@example.com",
+  address: "Your street, your city",
+  hours: "Mon to Sat, 5 AM to 10 PM",
+  instagram: "https://instagram.com/",
+  facebook: "https://facebook.com/"
+};
+
+const $ = id => document.getElementById(id);
+["address","phone","email","hours"].forEach(k => $(k).textContent = GYM[k]);
+$("call").href = "tel:" + GYM.phone.replace(/\s/g, "");
+$("mail").href = "mailto:" + GYM.email;
+$("map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Tiwari Gym " + GYM.address);
+$("instagram").href = GYM.instagram;
+$("facebook").href = GYM.facebook;
+$("wa").href = "https://wa.me/" + GYM.whatsapp + "?text=" + encodeURIComponent("Hi Tiwari Gym, I want to know about membership.");
+$("year").textContent = new Date().getFullYear();
+
+// Mobile menu
+function setMenu(open) {
+  $("nav").classList.toggle("open", open);
+  $("menu").textContent = open ? "✕" : "☰";
+  $("menu").setAttribute("aria-expanded", open);
+}
+$("menu").onclick = () => setMenu(!$("nav").classList.contains("open"));
+$("nav").onclick = e => { if (e.target.tagName === "A") setMenu(false); };
+
+// Plan and trainer buttons
+document.querySelectorAll("[data-plan],[data-msg]").forEach(b => b.onclick = () => {
+  if (b.dataset.plan) $("plan").value = b.dataset.plan;
+  if (b.dataset.msg) $("message").value = b.dataset.msg;
+  $("join").scrollIntoView();
+});
+
+// Inquiry form to WhatsApp
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const text = `New membership inquiry
+Name: ${d.get("name")}
+Phone: ${d.get("mobile")}
+Plan: ${d.get("plan")}
+Goal: ${d.get("goal")}
+Message: ${d.get("message") || "None"}`;
+  const url = "https://wa.me/" + GYM.whatsapp + "?text=" + encodeURIComponent(text);
+  window.open(url, "_blank");
+  $("status").innerHTML = `WhatsApp didn't open? <a href="${url}" target="_blank" rel="noopener"><u>Tap here</u></a>.`;
+};
+
+// Gallery viewer
+document.querySelectorAll(".gallery img").forEach(img => img.parentElement.onclick = () => {
+  $("big").src = img.src.replace("w=700", "w=1400");
+  $("big").alt = img.alt;
+  $("box").showModal();
+});
+$("close").onclick = () => $("box").close();
+$("box").onclick = e => { if (e.target === $("box")) $("box").close(); };
+
+// Scroll animations and counters
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const watcher = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("show");
+    en.target.querySelectorAll("[data-count]").forEach(el => {
+      let n = 0;
+      const timer = setInterval(() => {
+        el.textContent = ++n;
+        if (n >= +el.dataset.count) clearInterval(timer);
+      }, 35);
+    });
+    watcher.unobserve(en.target);
+  }), { threshold: 0.05 });
+  document.querySelectorAll(".reveal").forEach(el => watcher.observe(el));
+}
+</script>
+</body>
+</html>
